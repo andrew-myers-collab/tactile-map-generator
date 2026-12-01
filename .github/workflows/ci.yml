@@ -1,0 +1,41 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.12", "3.14"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install
+        run: python --version
+      - name: Tests
+        run: python -m unittest discover -s tests -t .
+      - name: Demo
+        run: python -m tactmap demo
+      - name: Install OpenSCAD
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y openscad xvfb
+      - name: Render the center map to PNG
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          xvfb-run -a openscad -D "stl_file=\"$PWD/demo-out/center/map.stl\"" \
+            --viewall --autocenter --imgsize=1200,900 -o demo-out/center/map.png stl_view.scad
+          test -s demo-out/center/map.png
+      - uses: actions/upload-artifact@v4
+        if: runner.os == 'Linux'
+        with:
+          name: demo-out-py${{ matrix.python }}
+          path: demo-out/
