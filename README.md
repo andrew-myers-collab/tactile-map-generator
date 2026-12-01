@@ -1,5 +1,7 @@
 # tactile-map-generator
 
+[![ci](https://github.com/andrew-myers-collab/tactile-map-generator/actions/workflows/ci.yml/badge.svg)](https://github.com/andrew-myers-collab/tactile-map-generator/actions/workflows/ci.yml)
+
 ## Problem
 People who are blind or have low vision can learn a building layout from a raised-line map, but such
 maps are slow to make by hand and easy to clutter. `tactmap` turns a simple floor plan (JSON or a small
@@ -43,8 +45,9 @@ SVG preview of the center map (braille dots in black, print labels in light gray
 
 ![center preview](docs/preview.svg)
 
-Rendered STL of the center map: pending CI. The Linux CI job renders `demo-out/center/map.stl` with
-OpenSCAD (`stl_view.scad`) and uploads `demo-out/` as an artifact; the PNG goes in `docs/map.png`.
+Rendered STL of the center map (OpenSCAD in GitHub Actions, real output):
+
+![center map STL](docs/map.png)
 
 ## Plan format
 Plan units are meters; map units are millimeters.
